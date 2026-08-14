@@ -1,0 +1,304 @@
+:root {
+  /* Dynamic Multi-Tone Color Palette */
+  --bg-grad-1: #E2D1F9;          /* Pastel Lilac */
+  --bg-grad-2: #FCE4EC;          /* Warm Blush Pink */
+  --bg-grad-3: #D1C4E9;          /* Deep Lavender */
+  
+  --text-dark: #2A082C;           /* Rich Velvet Dark Plum */
+  --accent-magenta: #D81B60;      /* Vibrant Romantic Magenta */
+  --accent-violet: #8E24AA;       /* Radiant Violet */
+  --accent-electric: #AA00FF;     /* Glow Accent */
+  
+  --card-glass: rgba(255, 252, 255, 0.85); /* Frosted Glass Cream */
+  --card-border: rgba(216, 27, 96, 0.25);
+  
+  --shadow-glow: rgba(142, 36, 170, 0.25);
+  --shadow-deep: rgba(42, 8, 44, 0.15);
+}
+
+/* Use border-box for predictable sizing */
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  /* Ambient Multi-Color Gradient Background */
+  background: radial-gradient(circle at 10% 20%, var(--bg-grad-2) 0%, transparent 40%),
+              radial-gradient(circle at 90% 80%, var(--bg-grad-1) 0%, transparent 50%),
+              linear-gradient(135deg, #f3e5f5 0%, var(--bg-grad-3) 100%);
+  background-attachment: fixed;
+  color: var(--text-dark);
+  line-height: 1.85;
+  max-width: 950px;
+  margin: 0 auto;
+  padding: 50px 20px 80px 20px;
+}
+
+/* Background Shooting Stars Layer */
+.stars-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* Keeps buttons & cards clickable */
+  z-index: 0;
+  overflow: hidden;
+}
+
+/* Content layer sits above background stars */
+header, .content-card, .gallery-section {
+  position: relative;
+  z-index: 1;
+}
+
+/* Header Section */
+header {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+header h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  /* Gradient Text Effect */
+  /* Fallback color for non-WebKit browsers */
+  color: var(--text-dark);
+  background: linear-gradient(135deg, var(--text-dark) 0%, var(--accent-violet) 50%, var(--accent-magenta) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 20px;
+  letter-spacing: -0.5px;
+  filter: drop-shadow(0 4px 12px rgba(142, 36, 170, 0.15));
+}
+
+/* Animated Gradient Surprise Button */
+button {
+  background: linear-gradient(135deg, var(--accent-magenta), var(--accent-violet), var(--accent-electric));
+  background-size: 200% 200%;
+  color: #ffffff;
+  border: none;
+  padding: 16px 36px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  border-radius: 40px;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  box-shadow: 0 8px 25px var(--shadow-glow);
+  animation: gradientShift 6s ease infinite;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+button:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 12px 30px rgba(216, 27, 96, 0.4);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+/* Glassmorphic Paragraph Card */
+.content-card {
+  background: var(--card-glass);
+  /* Fallback for browsers that don't support backdrop-filter */
+  background-color: rgba(255, 252, 255, 0.95);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-left: 6px solid var(--accent-magenta);
+  border-radius: 20px;
+  padding: 40px 45px;
+  box-shadow: 0 12px 35px var(--shadow-deep),
+              0 0 20px rgba(216, 27, 96, 0.08);
+  margin-bottom: 55px;
+}
+
+.content-card p {
+  margin-bottom: 1.6rem;
+  font-size: 1.15rem;
+  color: var(--text-dark);
+}
+
+.content-card p:last-child {
+  margin-bottom: 0;
+}
+
+/* Gallery Section */
+.gallery-section {
+  text-align: center;
+}
+
+.gallery-section h2 {
+  font-size: 2.3rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--accent-violet), var(--accent-magenta));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 8px;
+}
+
+.gallery-subtext {
+  margin-bottom: 35px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--accent-violet);
+}
+
+/* Video Showcase Container */
+.video-container {
+  max-width: 650px;
+  margin: 0 auto 45px auto;
+  background: var(--card-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 2px solid var(--card-border);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px var(--shadow-deep);
+  transition: transform 0.3s ease;
+}
+
+.video-container:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-magenta);
+}
+
+.video-container video {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Photo Grid for 19 Photos */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 20px;
+}
+
+.photo-card {
+  background: var(--card-glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 8px 20px var(--shadow-deep);
+  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.photo-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  border-color: var(--accent-magenta);
+  box-shadow: 0 15px 30px var(--shadow-glow);
+}
+
+.photo-card img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.photo-card:hover img {
+  transform: scale(1.08);
+}
+
+.caption {
+  padding: 12px 8px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  background: rgba(255, 255, 255, 0.9);
+}
+
+/* ==========================================
+   Shooting Stars Keyframes & Animation
+   ========================================== */
+.star {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  height: 2px;
+  background: linear-gradient(-45deg, rgba(255, 255, 255, 1), rgba(216, 27, 96, 0.8), transparent);
+  border-radius: 999px;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.9));
+  animation: tail 3s ease-in-out infinite, shooting 3s ease-in-out infinite;
+  opacity: 0;
+}
+
+.star::before {
+  content: '';
+  position: absolute;
+  top: calc(50% - 1px);
+  right: 0;
+  height: 2px;
+  background: linear-gradient(-45deg, transparent, rgba(255, 255, 255, 1), transparent);
+  transform: translateX(50%) rotate(45deg);
+  border-radius: 100%;
+  animation: shining 3s ease-in-out infinite;
+}
+
+.star:nth-child(1) { top: 15%; left: 30%; animation-delay: 0s; }
+.star:nth-child(2) { top: 35%; left: 60%; animation-delay: 1.4s; }
+.star:nth-child(3) { top: 5%; left: 75%; animation-delay: 2.8s; }
+.star:nth-child(4) { top: 65%; left: 20%; animation-delay: 4.2s; }
+.star:nth-child(5) { top: 50%; left: 85%; animation-delay: 5.6s; }
+.star:nth-child(6) { top: 25%; left: 10%; animation-delay: 2s; }
+.star:nth-child(7) { top: 80%; left: 40%; animation-delay: 3.6s; }
+
+@keyframes tail {
+  0% { width: 0; opacity: 0; }
+  30% { width: 120px; opacity: 1; }
+  100% { width: 0; opacity: 0; }
+}
+
+@keyframes shining {
+  0% { width: 0; }
+  50% { width: 25px; }
+  100% { width: 0; }
+}
+
+@keyframes shooting {
+  0% { transform: translateX(0) translateY(0) rotate(45deg); }
+  100% { transform: translateX(320px) translateY(320px) rotate(45deg); }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--bg-grad-1); }
+::-webkit-scrollbar-thumb { background: var(--accent-violet); border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent-magenta); }
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+  header h1 { font-size: 2.2rem; }
+  .content-card { padding: 25px 20px; }
+  .gallery-grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 12px;
+  }
+  .photo-card img { aspect-ratio: 4 / 3; height: auto; max-height: 140px; }
+}
+
+/* Respect user preference for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  button:hover, .photo-card:hover, .video-container:hover { transform: none !important; }
+}
